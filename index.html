@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Новогодний марафон — игры</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fcf3ee; --card:#fff; --peach:#fde3c7; --peach2:#fff0e0; --red:#b3261e; --coral:#ec6440;
+    --navy:#2e3a78; --blue:#4a78c2; --sky:#c9d4ea; --ink:#3a2622; --muted:#8a6a60; --green:#3f9b63;
+    --line:rgba(179,38,30,.14); --shadow:0 10px 28px rgba(150,60,40,.13);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{
+    font-family:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    background-color:var(--bg);
+    background-image:radial-gradient(rgba(236,100,64,.16) 1.6px,transparent 1.7px);
+    background-size:34px 34px;
+    color:var(--ink); line-height:1.45;
+  }
+  #snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .garland{position:relative;z-index:1;height:58px;background:url(img/deco/garland.webp) repeat-x top center/auto 58px}
+  .wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:6px 16px 0}
+  .city{position:relative;z-index:1;height:clamp(120px,22vw,230px);margin-top:40px;
+    background:url(img/deco/city.webp) repeat-x bottom center/auto 100%}
+  .city::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:var(--navy)}
+  header.top{display:flex;align-items:center;gap:12px;margin:6px 0 18px}
+  header.top h1{font-size:clamp(28px,5vw,48px);margin:0;color:var(--red);font-weight:900;line-height:1.05;letter-spacing:-.5px}
+  .back{white-space:nowrap;flex-shrink:0;background:var(--card);border:2px solid var(--peach);color:var(--red);border-radius:999px;padding:8px 14px;font:700 15px inherit;font-family:inherit;cursor:pointer}
+  .back:hover{border-color:var(--coral)}
+  .hero{position:relative;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:10px;margin-bottom:26px}
+  .hero h1{font-size:clamp(36px,7vw,72px);color:var(--red);font-weight:900;margin:0 0 10px;line-height:1}
+  .hero p{font-size:clamp(16px,2.2vw,20px);color:var(--ink);margin:0;max-width:480px}
+  .hero .art{position:relative;min-height:240px}
+  .hero .art img{position:absolute}
+  .hero .fw{width:58%;right:0;top:-10px;opacity:.9}
+  .hero .ppl{width:90%;right:4%;bottom:0}
+  @media (max-width:700px){.hero{grid-template-columns:1fr}.hero .art{min-height:220px}}
+  .lead{color:var(--muted);margin:0 0 22px;font-size:17px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+  .tile{position:relative;overflow:hidden;background:var(--card);border:0;border-radius:26px;padding:20px 20px 150px;cursor:pointer;text-align:left;color:var(--ink);font:inherit;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s}
+  .tile:nth-child(3n+1){background:var(--peach2)} .tile:nth-child(3n+2){background:#eaf0fb} .tile:nth-child(3n){background:#fde8e2}
+  .tile:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 16px 34px rgba(150,60,40,.2)}
+  .tile h3{margin:0 0 6px;font-size:22px;color:var(--red);font-weight:900;line-height:1.1}
+  .tile p{margin:0;color:var(--ink);font-size:15px;opacity:.8}
+  .tile img{position:absolute;right:-6px;bottom:-6px;height:150px;max-width:85%;object-fit:contain;object-position:right bottom}
+  .panel{position:relative;background:var(--card);border-radius:28px;padding:26px;box-shadow:var(--shadow)}
+  .panel h2{margin:0 0 12px;color:var(--red);font-size:30px;font-weight:900}
+  .panel .fwdeco{position:absolute;right:-30px;top:-40px;width:150px;opacity:.75;pointer-events:none}
+  .rules{padding-left:22px}
+  .rules li{margin:8px 0;font-size:18px}
+  .rules li::marker{color:var(--coral)}
+  .rules-art{display:flex;justify-content:flex-end;margin-top:-10px}
+  .rules-art img{height:170px}
+  .btn{background:var(--red);color:#fff;border:0;border-radius:999px;padding:13px 22px;font:800 16px inherit;font-family:inherit;cursor:pointer;box-shadow:0 4px 0 #7f1a14;transition:transform .08s}
+  .btn:active{transform:translateY(2px);box-shadow:0 2px 0 #7f1a14}
+  .btn.ghost{background:var(--peach);color:var(--red);box-shadow:0 4px 0 #e9b98a}
+  .btn.ghost:active{box-shadow:0 2px 0 #e9b98a}
+  .btn:disabled{opacity:.45;cursor:default}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .spacer{flex:1}
+  .progress{color:var(--muted);font-weight:800}
+  .block-label{display:inline-block;font-size:14px;font-weight:800;color:#fff;background:var(--blue);border-radius:999px;padding:5px 14px;margin-bottom:12px}
+  .q{font-size:clamp(22px,3.4vw,32px);font-weight:900;color:var(--red);margin:4px 0 16px;line-height:1.15}
+  .phrase{font-size:clamp(21px,3.4vw,30px);font-weight:700;background:var(--peach);color:var(--red);padding:22px 26px;border-radius:28px 34px 26px 38px;margin:10px 0 18px;white-space:pre-line;text-align:center}
+  .media{width:100%;aspect-ratio:16/9;background:var(--peach2);border-radius:22px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:16px;border:6px solid #fff;box-shadow:0 0 0 2px var(--peach)}
+  .media img{width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+  .media .ph{color:var(--muted);text-align:center;padding:20px;font-size:15px}
+  .media .ph code{color:var(--red)}
+  .answer{display:none;background:var(--peach);border-radius:22px;padding:16px 20px;margin:0 0 16px;font-size:clamp(20px,3vw,26px);font-weight:800;color:var(--red);animation:pop .35s ease}
+  .answer.show{display:block}
+  .answer small{display:block;color:var(--muted);font-size:14px;font-weight:700;margin-bottom:2px}
+  @keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+  .aimg{display:block;width:100%;max-height:60vh;object-fit:contain;border-radius:16px;margin-top:12px;cursor:zoom-in;background:#fff}
+  .fact{font-size:17px;font-weight:600;margin-top:10px;color:var(--ink);line-height:1.5}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+  @media (max-width:600px){.opts{grid-template-columns:1fr}}
+  .opt{background:var(--peach2);border-radius:999px;padding:12px 18px;font-size:18px;font-weight:700;display:flex;align-items:center;gap:10px;border:2px solid transparent;transition:.2s}
+  .opt b{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+  .opt.right{background:#dff3e6;border-color:var(--green)} .opt.right b{background:var(--green)}
+  .opt.dim{opacity:.4}
+  .cards6{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 18px}
+  @media (max-width:600px){.cards6{grid-template-columns:repeat(2,1fr)}}
+  .c6{background:var(--peach2);border-radius:24px;padding:16px 10px;text-align:center;font-weight:700}
+  .c6 .n{width:46px;height:46px;margin:0 auto 6px;border-radius:50%;background:var(--red);color:#fff;font-size:22px;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .c6 .a{min-height:28px;margin-top:6px;font-size:20px;color:var(--muted)}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .ball{width:min(50vw,230px);height:min(50vw,230px);border-radius:50%;margin:6px auto 16px;display:flex;align-items:center;justify-content:center;position:relative;
+    background:radial-gradient(circle at 34% 28%,#ff9b7a,var(--coral) 40%,var(--red) 85%);color:#fff;font-size:clamp(60px,13vw,100px);font-weight:900;box-shadow:0 14px 30px rgba(179,38,30,.35), inset 0 -10px 20px rgba(0,0,0,.15)}
+  .ball::before{content:"";position:absolute;inset:16%;border-radius:50%;border:4px dashed rgba(255,255,255,.55)}
+  .ball.spin{animation:spin .5s ease}
+  @keyframes spin{from{transform:rotate(-200deg) scale(.6)}to{transform:none}}
+  .song-name{text-align:center;font-size:22px;font-weight:800;color:var(--red);min-height:30px;margin-bottom:14px}
+  .hist{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .hist span{background:var(--peach);color:var(--red);font-weight:800;border-radius:999px;padding:4px 11px;font-size:14px}
+  .players .p{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:2px dashed var(--peach)}
+  .players .p .nm{flex:1;font-size:20px;font-weight:800}
+  .players .p .sc{font-size:28px;font-weight:900;min-width:48px;text-align:center;color:var(--red)}
+  .players .p button{width:44px;height:44px;border-radius:50%;border:0;background:var(--peach);color:var(--red);font-size:24px;font-weight:900;cursor:pointer}
+  .players .p .del{width:34px;height:34px;font-size:14px;background:transparent;opacity:.5}
+  input[type=text]{background:var(--peach2);border:2px solid var(--peach);color:var(--ink);border-radius:999px;padding:12px 18px;font:700 16px inherit;font-family:inherit;flex:1;min-width:160px;outline:none}
+  input[type=text]:focus{border-color:var(--coral)}
+  .note{color:var(--muted);font-size:15px}
+  .lightbox{position:fixed;inset:0;background:rgba(46,58,120,.92);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out}
+  .lightbox.show{display:flex}
+  .lightbox img{max-width:96vw;max-height:94vh;border-radius:12px;border:6px solid #fff}
+  .scorefab{position:fixed;right:16px;bottom:16px;z-index:20}
+  .hidden{display:none!important}
+  .rulesbox{display:flex;gap:16px;align-items:flex-end}
+  .rulesbox .side{width:clamp(120px,24vw,230px);flex-shrink:0;margin:0 -8px -12px 0}
+  @media (max-width:600px){.rulesbox{flex-direction:column;align-items:stretch}.rulesbox .side{align-self:flex-end;width:150px}}
+  .btn.blue{background:var(--blue);box-shadow:0 4px 0 #2e4f8a}
+  .btn.blue:active{box-shadow:0 2px 0 #2e4f8a}
+  hr.dash{border:0;border-top:2px dashed var(--peach);margin:22px 0}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="garland"></div>
+<div class="wrap" id="app"></div>
+<div class="city"></div>
+<button class="btn scorefab" id="scorefab" onclick="go('score')">Жетоны</button>
+<div class="lightbox" id="lb" onclick="this.classList.remove('show')"><img id="lbimg" alt=""></div>
+
+<script>
+/* =====================================================================
+   ДАННЫЕ ИГР.
+   Картинки кладите в папку img/, песни — в папку audio/ рядом с index.html.
+   Если файла нет, на его месте будет подсказка с именем файла.
+   ===================================================================== */
+
+const KINO = [
+  // Блок 1: кадр → фильм
+  {b:1, type:'img', img:'img/kino01.jpg', q:'Что это за фильм?', a:'Зигзаг удачи'},
+  {b:1, type:'img', img:'img/kino02.jpg', q:'Что это за фильм?', a:'Кавказская пленница'},
+  {b:1, type:'img', img:'img/kino03.jpg', q:'Что это за фильм?', a:'Полосатый рейс'},
+  {b:1, type:'img', img:'img/kino04.jpg', q:'Что это за фильм?', a:'Самая обаятельная и привлекательная'},
+  {b:1, type:'img', img:'img/kino05.jpg', q:'Что это за фильм?', a:'Не может быть!'},
+  // Блок 2: фраза → фильм
+  {b:2, type:'phrase', aimg:'img/kino06a.jpg', q:'Из какого это фильма?', phrase:'«Надо, Федя, надо!»', a:'Операция «Ы» и другие приключения Шурика'},
+  {b:2, type:'phrase', aimg:'img/kino07a.jpg', q:'Из какого это фильма?', phrase:'«Я тётушка Чарли, из Бразилии, где в лесах много-много диких обезьян»', a:'Здравствуйте, я ваша тётя!'},
+  {b:2, type:'phrase', aimg:'img/kino08a.jpg', q:'Из какого это фильма?', phrase:'— Девочки, а вы случайно не ошиблись?\n— Заходи, дядя! Ну, чего уставился?\n— Извините...', a:'Джентльмены удачи'},
+  {b:2, type:'phrase', aimg:'img/kino09a.jpg', q:'Из какого это фильма?', phrase:'«Ну и рожа у тебя, Шарапов!»', a:'Место встречи изменить нельзя'},
+  {b:2, type:'phrase', aimg:'img/kino10a.jpg', q:'Из какого это фильма?', phrase:'«Танцуют все!»', a:'Иван Васильевич меняет профессию'},
+  // Блок 3: кадр + герой
+  {b:3, type:'img', img:'img/kino11.jpg', q:'Что это за фильм и герой?', a:'Бриллиантовая рука — Семён Семёнович Горбунков'},
+  {b:3, type:'img', img:'img/kino12.jpg', q:'Что это за фильм и герой?', a:'Морозко — Марфушенька'},
+  {b:3, type:'img', img:'img/kino13.jpg', q:'Что это за фильм и герой?', a:'Двенадцать месяцев — Падчерица'},
+  {b:3, type:'img', img:'img/kino14.jpg', q:'Что это за фильм и герой?', a:'Девчата — Тося'},
+  {b:3, type:'img', img:'img/kino15.jpg', q:'Что это за фильм и герой?', a:'Чародеи — Алёна'},
+  // Блок 4: кадр → песня
+  {b:4, type:'img', img:'img/kino16.jpg', q:'Какая песня звучит в этой сцене?', a:'«На Тихорецкую» — Алла Пугачёва'},
+  {b:4, type:'img', img:'img/kino17.jpg', q:'Какая песня звучит в этой сцене?', a:'«Пять минут» — Людмила Гурченко'},
+  {b:4, type:'img', img:'img/kino18.jpg', q:'Какая песня звучит в этой сцене?', a:'«Звенит январская вьюга» — Нина Бродская'},
+  {b:4, type:'img', img:'img/kino19.jpg', q:'Какая песня звучит в этой сцене?', a:'«Кабы не было зимы» — Валентина Толкунова'},
+  {b:4, type:'img', img:'img/kino20.jpg', q:'Какая песня звучит в этой сцене?', a:'«Три белых коня» — Лариса Долина'},
+];
+const KINO_BLOCKS = {1:'Блок 1 · Угадай фильм по кадру',2:'Блок 2 · Угадай фильм по фразе',3:'Блок 3 · Угадай фильм и героя',4:'Блок 4 · Угадай песню по кадру'};
+
+const QUIZ = [
+  {q:'Что, по легенде, получали актёры за удачную импровизацию на съёмках?', o:['Коробку конфет','Бутылку шампанского','Автограф режиссёра','Деньги'], r:2,
+   f:'Гайдай объявил, что за каждую удачную импровизацию актёр получит бутылку шампанского. Никулин «заработал» 24 бутылки, а Вицин — ни одной (он был трезвенником).'},
+  {q:'В каком городе снимали «заграничный» Стамбул в «Бриллиантовой руке»?', o:['Одесса','Баку','Ялта','Тбилиси'], r:2,
+   f:'Съёмочная группа обрадовалась, прочитав в сценарии, что поедет за границу. Но снимали всё в Баку — на улице Кичик Гала.'},
+  {q:'Как изначально звали главного героя, прежде чем он стал Шуриком?', o:['Владик','Саша','Костя','Юра'], r:1,
+   f:'Владика забраковала цензура: Владик — это Владлен, а Владлен — это Ленин. Руководство посчитало недопустимым, чтобы комедийный персонаж вызывал ассоциации с вождём мирового пролетариата. Так появился Шурик.'},
+  {q:'Кто изначально должен был сыграть царя и Буншу, но отказался?', o:['Андрей Миронов','Леонид Куравлёв','Юрий Никулин','Анатолий Папанов'], r:3,
+   f:'Никулин отказался из-за занятости в цирке и опасений, что фильм по полузапрещённой пьесе Булгакова «положат на полку». Роль досталась Юрию Яковлеву.'},
+  {q:'Что на самом деле ела Марфушка в сцене с яблоками, потому что яблоки забыли?', o:['Картошку','Репу','Морковь','Лук'], r:4,
+   f:'Яблоки забыли в гостинице, и реквизиторы в спешке положили в корзинку луковицы. Актрисе пришлось с невероятным аппетитом хрустеть горьким луком в кадре, терпя дубли. Инна Чурикова съела репчатый лук как ни в чём не бывало. А увидев себя в гриме Марфушеньки на экране, расплакалась: «Меня же теперь замуж никто не возьмёт!»'},
+  {q:'Кто подсказал Рязанову идею фильма «Старики-разбойники»?', o:['Сосед по больничной палате','Жена','Юрий Никулин','Случайный прохожий'], r:1,
+   f:'Идея пришла Рязанову в больнице. На соседней койке лежал пожилой мужчина, который рассказал, что коллеги по прокуратуре практически насильно и вопреки его желанию выпроводили его на пенсию, лишив любимой работы, — это и привело его к инфаркту. История зацепила режиссёра: она перекликалась с его собственными мыслями о старении и страхом оказаться ненужным обществу.'},
+  {q:'Кем по профессии был Михаил Водяной (Попандопуло) до съёмок в кино?', o:['Цирковой клоун','Учитель музыки','Артист одесской оперетты','Инженер'], r:3,
+   f:'Михаил Водяной был «королём одесской оперетты» и до «Свадьбы в Малиновке» в кино практически не снимался. Он стал первым артистом оперетты, получившим звание народного артиста СССР. На съёмках он появился без всякого киноопыта и сразу создал культового Попандопуло, которого зрители запомнили навсегда.'},
+  {q:'Под каким городом снимали «пустыню» в «Джентльменах удачи»?', o:['Бухара','Самарканд','Ашхабад','Душанбе'], r:2,
+   f:'Тюремные эпизоды снимали в настоящей Каттакурганской колонии строгого режима в Самаркандской области. Женщин из съёмочной группы туда вообще не пустили, а актёров и операторов постоянно сопровождал вооружённый конвой. Заключённые были рады увидеть любимых актёров, а некоторые даже поучаствовали в массовке.'},
+  {q:'Под кого из актёров изначально писался сценарий «Служебного романа»?', o:['Андрея Мягкова','Олега Басилашвили','Алису Фрейндлих','Светлану Немоляеву'], r:3,
+   f:'Главной музой, под которую создавался образ строгой начальницы Людмилы Прокофьевны Калугиной («Мымры»), была Алиса Фрейндлих. По признанию самого Эльдара Рязанова, фильм появился во многом потому, что существовала именно эта актриса.'},
+  {q:'Кого Гайдай выбрал на роль Остапа Бендера вместо Миронова и Боярского?', o:['Арчила Гомиашвили','Сергея Юрского','Валентина Гафта','Олега Басилашвили'], r:1,
+   f:'На роль пробовались более двухсот актёров, в финал прошли 22, среди них Высоцкий, Баталов, Миронов и Гафт. Тогда режиссёр узнал о малоизвестном грузинском актёре, который играл Бендера в театре города Поти. На пробах 45-летний Гомиашвили сказал, что ему 35 лет, как истинному Остапу. Из-за грузинского акцента его переозвучил Юрий Саранцев, и актёр обиделся на Гайдая на несколько лет.'},
+  {q:'Что случилось с актёром в сцене, где его герой падает в воду, в «Любовь и голуби»?', o:['Он сломал руку','Он отказался сниматься','Трюк выполнял дублёр','Его начал душить галстук'], r:4,
+   f:'По замыслу режиссёра, под водой водолазы должны были быстро снять с героя костюм, чтобы он выплыл в плавках. Во время второго дубля намокший шёлковый галстук туго затянулся на шее актёра, а водолазы держали его под водой, выполняя указание раздеть. К счастью, один из них вовремя заметил неладное, достал нож и перерезал галстук.'},
+  {q:'Как «омолаживали» Алексея Баталова на съёмках «Москва слезам не верит»?', o:['С помощью компьютерной графики','С помощью парика и молодёжных джинсов','С помощью специального грима','С помощью дублёра'], r:2,
+   f:'Баталову на момент съёмок было за 50, а его герою Гоше около 40. Парик скрывал лысину, а джинсы создавали молодёжный образ. Меньшов увидел Баталова в фильме 1950-х «Дорогой мой человек» и сразу понял, что Гошу должен играть именно он.'},
+  {q:'Кто из актёров согласился сниматься рядом с тигром, только если между ними поставят стекло?', o:['Евгений Леонов','Алексей Грибов','Алексей Смирнов','Иван Дмитриев'], r:1,
+   f:'В сцене в душе Леонов согласился сниматься, только если тигр будет за пуленепробиваемым стеклом. Но когда актёр намылил лицо и закрыл глаза, режиссёр незаметно убрал заслонку. Тигр по-настоящему заинтересовался артистом — Леонов открыл глаза и бросился наутёк. Этот неподдельный испуг и вошёл в фильм.'},
+  {q:'Как создавали иллюзию зимы, если фильм «12 месяцев» снимали летом в павильоне?', o:['Привозили настоящий снег с Севера','Белая ткань и вата вместо сугробов','Снег был бумажным, а подснежники — искусственными','Снег из холодильных установок'], r:3,
+   f:'Съёмки проходили летом в павильоне «Ленфильма». Для снегопада использовали бумажный снег, который, по воспоминаниям актрисы Лианы Жвании, попадал в рот и мешал чётко проговаривать текст. Декорации леса и города намеренно сделали театральными, а свет создавал сказочную атмосферу.'},
+  {q:'Какую деталь к образу Леночки Людмила Гурченко придумала сама?', o:['Белую муфту','Красную шляпку','Чёрные перчатки','Брошь'], r:1,
+   f:'Гурченко настоятельно потребовала беленькую муфточку для образа Леночки. На «Мосфильме» её не нашли, и Рязанов позаимствовал муфту у своей жены. Кстати, на роль Гурченко утвердили не сразу: первые пробы провалились, и её вернули только после случайной встречи с Иваном Пырьевым в коридорах «Мосфильма».'},
+];
+
+const SENSES = {
+  sight:{ title:'Раунд 1 · Зрение', sub:'Угадай фильм по фрагменту кадра',
+    rules:['На экране — маленький фрагмент кадра из советского фильма.','Кто первый поднял руку и дал правильный ответ — получает жетон.','За выкрик — штраф: минус жетон.','Если никто не угадал — ведущая даёт подсказку, но жетон не достаётся никому.'],
+    items:[
+      {img:'img/frag1.jpg', aimg:'img/frag1a.jpg', a:'Двенадцать стульев'},
+      {img:'img/frag2.jpg', aimg:'img/frag2a.jpg', a:'Девчата'},
+      {img:'img/frag3.jpg', aimg:'img/frag3a.jpg', a:'Любовь и голуби'},
+      {img:'img/frag4.jpg', aimg:'img/frag4a.jpg', a:'Место встречи изменить нельзя'},
+      {img:'img/frag5.jpg', aimg:'img/frag5a.jpg', a:'Здравствуйте, я ваша тётя!'},
+      {img:'img/frag6.jpg', aimg:'img/frag6a.jpg', a:'Свадьба в Малиновке'},
+    ]},
+  hearing:{ title:'Раунд 2 · Слух', sub:'Угадай песню и фильм по фрагменту',
+    rules:['Звучит фрагмент песни (3–5 секунд, с обрывом).','Нужно угадать песню и фильм: за песню — 1 жетон, за фильм — ещё 1.','За выкрик — штраф: минус жетон.','Если никто не угадал — фрагмент включают ещё раз, но жетон уже не даётся.'],
+    items:[
+      {audio:'audio/song1.mp3', link:'https://music.yandex.ru/album/23757780/track/107980642', a:'«Разговор со счастьем», Валерий Золотухин — «Иван Васильевич меняет профессию»'},
+      {audio:'audio/song2.mp3', link:'https://music.yandex.ru/album/8363473/track/56445317', a:'«Песенка о хорошем настроении», Людмила Гурченко — «Карнавальная ночь»'},
+      {audio:'audio/song3.mp3', link:'https://music.yandex.ru/album/23691813/track/107789868', a:'«Проснись и пой», Лариса Мондрус — «Джентльмены удачи»'},
+      {audio:'audio/song4.mp3', link:'https://music.yandex.ru/album/8363473/track/56445337', a:'«Если у вас нету тёти», Сергей Никитин — «Ирония судьбы, или С лёгким паром!»'},
+      {audio:'audio/song5.mp3', link:'https://music.yandex.ru/album/10224499/track/63971634', a:'«Александра», Сергей и Татьяна Никитины — «Москва слезам не верит»'},
+      {audio:'audio/song6.mp3', link:'https://music.yandex.ru/album/3798644/track/31344364', a:'«Песенка о снежинке», Ольга Рождественская — «Чародеи»'},
+    ]},
+  smell:{ title:'Раунд 3 · Обоняние', sub:'Угадай запах в мешочке', bag:'Мешочек',
+    rules:['По кругу пускаются 6 мешочков с запахами.','Каждый нюхает и записывает свой ответ в листок (строка с номером мешочка), потом передаёт дальше.','Не подсказывать вслух, не открывать мешочки, не нюхать дважды.','Когда все мешочки прошли круг — ведущая открывает ответы. За каждый угаданный запах — 1 жетон (максимум 6).'],
+    answers:['Мандарин','Корица','Гвоздика','Хвоя','Шоколад','Ваниль']},
+  taste:{ title:'Раунд 4 · Вкус', sub:'Угадай продукт с закрытыми глазами', bag:'Тарелка',
+    rules:['По кругу пускаются 6 тарелок с продуктами.','С закрытыми глазами берём продукт зубочисткой, пробуем и записываем ответ в листок (строка с номером тарелки).','Не подсказывать, не смотреть, не трогать продукт руками. Не понравилось — можно в салфетку.','Когда все тарелки прошли круг — ведущая открывает ответы. За каждый угаданный вкус — 1 жетон (максимум 6).'],
+    answers:['Яблоко','Шоколад','Мандарин','Печенье','Сыр','Мармелад']},
+};
+
+/* Музлото: сюда можно вписать 90 песен по номерам бочонков.
+   Формат строки: {t:'Название — исполнитель', link:'https://music.yandex.ru/...', audio:'audio/muz01.mp3'}
+   link и audio — по желанию. Пустой список тоже работает: сайт просто покажет номер. */
+const MUZLOTO_SONGS = {
+  1: {t:"Миллион алых роз — Алла Пугачёва", link:"https://music.yandex.ru/track/30235718"},
+  2: {t:"Песенка о медведях — Аида Ведищева", link:"https://music.yandex.ru/track/107792609"},
+  3: {t:"На Тихорецкую — Алла Пугачёва", link:"https://music.yandex.ru/track/30252406"},
+  4: {t:"Мне нравится, что вы больны не мной — Алла Пугачёва", link:"https://music.yandex.ru/album/23614191/track/107577963"},
+  5: {t:"Я спросил у ясеня — Микаэл Таривердиев", link:"https://music.yandex.ru/album/2676103/track/23261955"},
+  6: {t:"Песня про зайцев — Юрий Никулин", link:"https://music.yandex.ru/track/78089786"},
+  7: {t:"Снег кружится — ВИА «Пламя»", link:"https://music.yandex.ru/track/26064703"},
+  8: {t:"Позвони мне, позвони — Ирина Муравьёва", link:"https://music.yandex.ru/album/12811026/track/73658978"},
+  9: {t:"Александра — из к/ф «Москва слезам не верит»", link:"https://music.yandex.ru/track/63971634"},
+  10: {t:"Звенит январская вьюга — Нина Бродская", link:"https://music.yandex.ru/track/36816689"},
+  11: {t:"Кабы не было зимы — Валентина Толкунова", link:"https://music.yandex.ru/album/4644677/track/36812772"},
+  12: {t:"Расскажи, Снегурочка — Клара Румянова", link:"https://music.yandex.ru/album/35098730/track/135448897"},
+  13: {t:"А снег идёт — Майя Кристалинская", link:"https://music.yandex.ru/album/12347882/track/53775236"},
+  14: {t:"В лесу родилась ёлочка — традиционная", link:"https://music.yandex.ru/album/36106559/track/133449371"},
+  15: {t:"Ой, мороз, мороз — традиционная", link:"https://music.yandex.ru/album/4773757/track/36816628"},
+  16: {t:"Зима-холода — Андрей Губин", link:"https://music.yandex.ru/album/62995/track/28123289"},
+  17: {t:"Опять метель — Алла Пугачёва", link:"https://music.yandex.ru/album/63102/track/54376671"},
+  18: {t:"Яблоки на снегу — Михаил Муромов", link:"https://music.yandex.ru/track/36812773"},
+  19: {t:"Песня о снежинке — Евгений Крылатов", link:"https://music.yandex.ru/track/31344364"},
+  20: {t:"Три белых коня — Лариса Долина", link:"https://music.yandex.ru/track/6098579"},
+  21: {t:"Белые розы — Ласковый май", link:"https://music.yandex.ru/track/105553782"},
+  22: {t:"Снег над Ленинградом — Микаэл Таривердиев", link:"https://music.yandex.ru/track/23325681"},
+  23: {t:"Пять минут — Людмила Гурченко", link:"https://music.yandex.ru/album/22902773/track/105630478"},
+  24: {t:"Песенка о хорошем настроении — Людмила Гурченко", link:"https://music.yandex.ru/album/8363473/track/56445317"},
+  25: {t:"Бабочка — Обыкновенное чудо", link:"https://music.yandex.ru/track/107789120"},
+  26: {t:"Острова — Владимир Пресняков", link:"https://music.yandex.ru/track/31430635"},
+  27: {t:"Jingle Bell Rock — Bobby Helms", link:"https://music.yandex.ru/album/7214112/track/89484"},
+  28: {t:"У природы нет плохой погоды — Алиса Фрейндлих", link:"https://music.yandex.ru/track/56445356"},
+  29: {t:"Let It Snow! Let It Snow! Let It Snow! — Dean Martin", link:"https://music.yandex.ru/album/4419319/track/104400"},
+  30: {t:"Белая ночь — Форум", link:"https://music.yandex.ru/track/88508391"},
+  31: {t:"Проснись и пой — Лариса Мондрус", link:"https://music.yandex.ru/track/24264845"},
+  32: {t:"Rockin' Around The Christmas Tree — Brenda Lee", link:"https://music.yandex.ru/album/33778113/track/68282"},
+  33: {t:"White Christmas — Bing Crosby", link:"https://music.yandex.ru/album/915782/track/8796237"},
+  34: {t:"Feliz Navidad — José Feliciano", link:"https://music.yandex.ru/album/19237390/track/631773"},
+  35: {t:"It's Beginning to Look a Lot Like Christmas — Michael Bublé", link:"https://music.yandex.ru/album/9092253/track/59367925"},
+  36: {t:"It's the Most Wonderful Time of the Year — Andy Williams", link:"https://music.yandex.ru/album/2369345/track/648788"},
+  37: {t:"Синий, синий иней — Инна Маликова & Новые Самоцветы", link:"https://music.yandex.ru/album/4168475/track/35905012"},
+  38: {t:"Завируха — ВИА «Верасы»", link:"https://music.yandex.ru/album/4773760/track/36816696"},
+  39: {t:"Белые снежинки — Геннадий Гладков", link:"https://music.yandex.ru/album/28781348/track/120565272"},
+  40: {t:"Если у вас нету тёти — Сергей Никитин", link:"https://music.yandex.ru/album/8363473/track/56445337"},
+  41: {t:"Новогодняя — Верка Сердючка", link:"https://music.yandex.ru/album/2061793/track/18539124"},
+  42: {t:"Седая ночь — Ласковый май", link:"https://music.yandex.ru/track/105553785"},
+  43: {t:"Диалог у новогодней ёлки — Татьяна Никитина", link:"https://music.yandex.ru/track/28417559"},
+  44: {t:"На белом покрывале января — Сергей Васюта", link:"https://music.yandex.ru/track/105223202"},
+  45: {t:"Новогодняя — Дискотека Авария", link:"https://music.yandex.ru/track/32437617"},
+  46: {t:"Happy New Year — ABBA", link:"https://music.yandex.ru/track/38884"},
+  47: {t:"Dschinghis Khan — Dschinghis Khan", link:"https://music.yandex.ru/track/3672626"},
+  48: {t:"Rocking Son Of Dschinghis Khan — Dschinghis Khan", link:"https://music.yandex.ru/track/3672632"},
+  49: {t:"Снег идёт — Глюк'oZa", link:"https://music.yandex.ru/track/109873"},
+  50: {t:"Комарово — Игорь Скляр", link:"https://music.yandex.ru/track/36816378"},
+  51: {t:"Если б я был султан — Юрий Никулин", link:"https://music.yandex.ru/track/107789638"},
+  52: {t:"Песня мушкетёров — Три мушкетёра", link:"https://music.yandex.ru/track/105990674"},
+  53: {t:"Разговор со счастьем — Валерий Золотухин", link:"https://music.yandex.ru/track/107980271"},
+  54: {t:"Лесной олень — Аида Ведищева", link:"https://music.yandex.ru/track/107414456"},
+  55: {t:"Всё будет хорошо — Верка Сердючка", link:"https://music.yandex.ru/track/18539262"},
+  56: {t:"Со мною вот что происходит — Сергей Никитин", link:"https://music.yandex.ru/album/8363473/track/56445334"},
+  57: {t:"Никого не будет в доме — Микаэл Таривердиев", link:"https://music.yandex.ru/album/2685759/track/23325680"},
+  58: {t:"Остров невезения — Андрей Миронов", link:"https://music.yandex.ru/album/35390927/track/112035571"},
+  59: {t:"Новогодняя песня — Уматурман", link:"https://music.yandex.ru/album/3950177/track/32416215"},
+  60: {t:"Last Christmas — Wham!", link:"https://music.yandex.ru/album/18731878/track/631110"},
+  61: {t:"All I Want for Christmas Is You — Mariah Carey", link:"https://music.yandex.ru/album/9426364/track/1527076"},
+  62: {t:"Winter Wonderland — Bing Crosby", link:"https://music.yandex.ru/album/37720807/track/389839"},
+  63: {t:"Snowman — Sia", link:"https://music.yandex.ru/album/5976509/track/37817910"},
+  64: {t:"Jingle Bells — Bing Crosby", link:"https://music.yandex.ru/album/33537192/track/109425085"},
+  65: {t:"We Wish You a Merry Christmas — традиционная", link:"https://music.yandex.ru/album/1682769/track/15391276"},
+  66: {t:"Верхом на звезде — Найк Борзов", link:"https://music.yandex.ru/track/38585228"},
+  67: {t:"Девочка-пай — Михаил Круг", link:"https://music.yandex.ru/track/34933444"},
+  68: {t:"Поворот — Машина времени", link:"https://music.yandex.ru/track/34905249"},
+  69: {t:"Коляда — Иван Купала", link:"https://music.yandex.ru/track/2282738"},
+  70: {t:"Нас не догонят — t.A.T.u.", link:"https://music.yandex.ru/track/59079"},
+  71: {t:"Бухгалтер — Комбинация", link:"https://music.yandex.ru/track/37110948"},
+  72: {t:"Russian Girls — Комбинация", link:"https://music.yandex.ru/track/26556239"},
+  73: {t:"Rasputin — Boney M.", link:"https://music.yandex.ru/track/630499"},
+  74: {t:"Moscow Never Sleeps — DJ Smash", link:"https://music.yandex.ru/track/39844167"},
+  75: {t:"Хали-гали, паратрупер — Леприконсы", link:"https://music.yandex.ru/track/29016012"},
+  76: {t:"Видели ночь — Трио Эрденко", link:"https://music.yandex.ru/track/92926547"},
+  77: {t:"Дорога — АукцЫон", link:"https://music.yandex.ru/track/18645962"},
+  78: {t:"Искала — Земфира", link:"https://music.yandex.ru/track/732401"},
+  79: {t:"Чёрный кот — Тамара Миансарова", link:"https://music.yandex.ru/track/119208810"},
+  80: {t:"Королева красоты — Муслим Магомаев", link:"https://music.yandex.ru/track/18002778"},
+  81: {t:"Money, Money, Money — ABBA", link:"https://music.yandex.ru/track/15675"},
+  82: {t:"Gimme! Gimme! Gimme! — ABBA", link:"https://music.yandex.ru/album/11250358/track/68082844"},
+  83: {t:"Dancing Queen — ABBA", link:"https://music.yandex.ru/track/15676"},
+  84: {t:"Зима — Эдуард Хиль", link:"https://music.yandex.ru/album/35175501/track/26064665"},
+  85: {t:"Валенки — Лидия Русланова", link:"https://music.yandex.ru/album/4644471/track/36796413"},
+  86: {t:"Ветер перемен — Павел Смеян, Татьяна Воронина", link:"https://music.yandex.ru/album/91137/track/6098551"},
+  87: {t:"Кап-кап-кап — Борис Кузнецов", link:"https://music.yandex.ru/album/23691776/track/107789416"},
+  88: {t:"Я шагаю по Москве — Никита Михалков", link:"https://music.yandex.ru/track/63971621"},
+  89: {t:"Лучший город Земли — Муслим Магомаев", link:"https://music.yandex.ru/track/18002770"},
+  90: {t:"Есть только миг — Олег Анофриев", link:"https://music.yandex.ru/track/107980906"}
+};
+/* Если положить mp3 в папку audio/muz/ с именем по номеру (01.mp3 … 90.mp3),
+   на сайте появится кнопка «Включить» — песня заиграет прямо со страницы. */
+const muzAudio = n => `audio/muz/${String(n).padStart(2,'0')}.mp3`;
+
+/* ===================================================================== */
+
+const app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+let keyHandler = null;
+function setKeys(fn){ keyHandler = fn; }
+document.addEventListener('keydown', e => { if (keyHandler && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) keyHandler(e); });
+
+function header(title, backTo){
+  return `<header class="top">${backTo ? `<button class="back" onclick="go('${backTo}')">← Назад</button>` : ''}<h1>${title}</h1></header>`;
+}
+function media(src, alt){
+  return `<div class="media"><img src="${esc(src)}" alt="${esc(alt||'')}" onclick="zoom(this.src)"
+    onerror="this.parentNode.innerHTML='<div class=ph>Здесь будет картинка.<br>Положите файл <code>${esc(src)}</code></div>'"></div>`;
+}
+function ansImg(src){ return `<img class="aimg" src="${esc(src)}" alt="" onclick="zoom(this.src)" onerror="this.remove()">`; }
+function zoom(src){ document.getElementById('lbimg').src = src; document.getElementById('lb').classList.add('show'); }
+
+function go(view, arg){
+  setKeys(null); stopAudio();
+  location.hash = view + (arg ? '/' + arg : '');
+}
+window.addEventListener('hashchange', route);
+function route(){
+  const [view, arg] = location.hash.replace('#','').split('/');
+  setKeys(null); stopAudio();
+  window.scrollTo(0,0);
+  ({home, kino, quiz, senses, muz, score}[view] || home)(arg);
+  document.getElementById('scorefab').classList.toggle('hidden', view === 'score');
+}
+
+/* ---------- Главная ---------- */
+function home(){
+  app.innerHTML = `<section class="hero">
+    <div><h1>Новогодний марафон</h1>
+      <p>Кино, музыка, факты и четыре чувства — игры для всей семьи. За каждый правильный ответ — жетон, в конце считаем, кто победил!</p></div>
+    <div class="art"><img class="fw" src="img/deco/fw-red.webp" alt=""><img class="ppl" src="img/deco/cheer.webp" alt=""></div>
+  </section>
+  <div class="grid">
+    ${tile('kino','Кинокадр','20 заданий: кадры, фразы, герои, песни','kino')}
+    ${tile('muz','Музлото','Музыкальное лото: бочонки 1–90','muz')}
+    ${tile('quiz','Как снимали культовое кино','15 вопросов с фактами о съёмках','quiz')}
+    ${tile('senses','Четыре чувства Нового года','Зрение, слух, обоняние, вкус','senses')}
+    ${tile('score','Счёт жетонов','Кто сколько набрал за все конкурсы','score')}
+  </div>`;
+}
+function tile(view,title,sub,img,arg){
+  return `<button class="tile" onclick="go('${view}'${arg?`,'${arg}'`:''})"><h3>${title}</h3><p>${sub}</p><img src="img/deco/${img}.webp" alt=""></button>`;
+}
+
+/* ---------- Общий «слайдер» вопросов ---------- */
+function artFor(k){ return {'kino-pos':'pointer','quiz-pos':'party','senses-sight':'sight','senses-hearing':'dance'}[k] || 'family'; }
+function stepper({title, back, rulesHtml, count, render, key, side}){
+  let i = store.get(key, -1);
+  if (i >= count) i = -1;
+  let shown = false;
+  function draw(){
+    store.set(key, i);
+    if (i < 0){
+      app.innerHTML = header(title, back) + `<div class="panel"><div class="rulesbox"><div style="flex:1">${rulesHtml}
+        <div class="row" style="margin-top:16px"><button class="btn" id="start">Начать игру ▶</button></div></div><img class="side" src="img/deco/${side||'cheer'}.webp" alt=""></div></div>`;
+      document.getElementById('start').onclick = () => { i = 0; shown = false; draw(); };
+      return;
+    }
+    app.innerHTML = header(title, back) + `<div class="panel"><img class="fwdeco" src="img/deco/fw-peach.webp" alt="">${render(i)}
+      <div class="row">
+        <button class="btn ghost" id="prev">← Назад</button>
+        <button class="btn blue" id="show">Показать ответ</button>
+        <div class="spacer"></div>
+        <span class="progress">${i+1} / ${count}</span>
+        <button class="btn ghost" id="next">${i === count-1 ? 'Готово ✓' : 'Дальше →'}</button>
+      </div></div>`;
+    const ans = () => { shown = true; app.querySelectorAll('[data-ans]').forEach(el => el.classList.add('show','right')); app.querySelectorAll('[data-wrong]').forEach(el => el.classList.add('dim')); document.getElementById('show').disabled = true; };
+    if (shown) ans();
+    document.getElementById('show').onclick = ans;
+    document.getElementById('prev').onclick = () => { i = Math.max(-1, i-1); shown = false; stopAudio(); draw(); };
+    document.getElementById('next').onclick = () => { stopAudio(); if (i === count-1){ store.set(key,-1); go(back); return; } i++; shown = false; draw(); };
+  }
+  setKeys(e => {
+    if (e.key === 'ArrowRight') document.getElementById('next')?.click();
+    else if (e.key === 'ArrowLeft') document.getElementById('prev')?.click();
+    else if (e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); (document.getElementById('show') || document.getElementById('start'))?.click(); }
+  });
+  draw();
+}
+
+/* ---------- Кинокадр ---------- */
+function kino(){
+  stepper({
+    title:'Кинокадр', back:'home', key:'kino-pos', side:'clock', count:KINO.length,
+    rulesHtml:`<h2>Правила игры</h2><ul class="rules">
+      <li>20 заданий, 4 блока по 5: кадр → фильм, фраза → фильм, кадр → фильм и герой, кадр → песня.</li>
+      <li>Кто первый поднял руку и дал правильный ответ — получает жетон.</li>
+      <li>За выкрик без руки — штраф: минус жетон.</li>
+      <li>Если никто не угадал с первого раза — ведущий даёт подсказку, но жетон не достаётся никому.</li></ul>
+      <p class="note">Управление: стрелки ← → и пробел (показать ответ). Картинку можно открыть на весь экран нажатием.</p>`,
+    render:i => { const t = KINO[i];
+      return `<span class="block-label">${KINO_BLOCKS[t.b]}</span>
+        <div class="q">Задание ${i+1}. ${esc(t.q)}</div>
+        ${t.type === 'img' ? media(t.img, 'Задание '+(i+1)) : `<div class="phrase">${esc(t.phrase)}</div>`}
+        <div class="answer" data-ans><small>Правильный ответ</small>${esc(t.a)}${t.aimg ? ansImg(t.aimg) : ''}</div>`; }
+  });
+}
+
+/* ---------- Как снимали культовое кино ---------- */
+function quiz(){
+  stepper({
+    title:'Как снимали культовое кино', back:'home', key:'quiz-pos', side:'family', count:QUIZ.length,
+    rulesHtml:`<h2>Правила игры</h2><ul class="rules">
+      <li>Ведущая читает вопрос и 4 варианта ответа.</li>
+      <li>Кто первый поднял руку и дал правильный ответ — получает жетон.</li>
+      <li>За выкрик — штраф: минус жетон.</li>
+      <li>Если никто не угадал — ведущая называет ответ и зачитывает интересный факт.</li>
+      <li>Всего 15 вопросов, от простых к сложным.</li></ul>`,
+    render:i => { const t = QUIZ[i];
+      return `<div class="q">Вопрос ${i+1}. ${esc(t.q)}</div>
+        <div class="opts">${t.o.map((o,k) => `<div class="opt" ${k+1 === t.r ? 'data-ans' : 'data-wrong'}><b>${k+1}</b>${esc(o)}</div>`).join('')}</div>
+        <div class="answer" data-ans><small>Правильный ответ</small>${t.r}) ${esc(t.o[t.r-1])}
+          <div class="fact">💡 ${esc(t.f)}</div></div>`; }
+  });
+}
+
+/* ---------- Четыре чувства ---------- */
+let audioEl = null, audioTimer = null;
+function stopAudio(){ if (audioEl){ audioEl.pause(); } clearTimeout(audioTimer); }
+function playClip(src, sec){
+  stopAudio();
+  audioEl = new Audio(src);
+  audioEl.onerror = () => alert('Файл ' + src + ' не найден. Положите песню в папку audio/ или откройте её в Яндекс Музыке.');
+  audioEl.play().catch(()=>{});
+  if (sec) audioTimer = setTimeout(stopAudio, sec*1000);
+}
+
+function senses(round){
+  if (!round){
+    app.innerHTML = header('Четыре чувства Нового года','home') + `
+      <p class="lead">Четыре раунда, в каждом — 6 заданий. За каждый правильный ответ — жетон.</p>
+      <div class="grid">
+        ${tile('senses','Зрение','Фильм по фрагменту кадра','sight','sight')}
+        ${tile('senses','Слух','Песня и фильм по 5 секундам','hearing','hearing')}
+        ${tile('senses','Обоняние','6 мешочков с запахами','smell','smell')}
+        ${tile('senses','Вкус','6 тарелок с продуктами','taste','taste')}
+      </div>`;
+    return;
+  }
+  const R = SENSES[round];
+  const rules = `<h2>${R.title}</h2><p class="lead" style="margin-bottom:8px">${R.sub}</p><ul class="rules">${R.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`;
+  if (round === 'smell' || round === 'taste'){
+    app.innerHTML = header(R.title, 'senses') + `<div class="panel"><div class="rulesbox"><div style="flex:1">${rules}</div><img class="side" src="img/deco/${round}.webp" alt=""></div>
+      <div class="cards6">${R.answers.map((a,k)=>`<div class="c6"><div class="n">${k+1}</div><div>${R.bag} ${k+1}</div><div class="a" data-a="${esc(a)}">Хм…</div></div>`).join('')}</div>
+      <div class="row"><button class="btn" id="reveal">Показать ответы</button>
+      <button class="btn ghost" id="one">Открывать по одному</button></div></div>`;
+    const cells = [...app.querySelectorAll('.c6 .a')]; let n = 0;
+    const open = el => { el.textContent = el.dataset.a; el.style.color = 'var(--gold)'; el.style.fontWeight = 700; };
+    document.getElementById('reveal').onclick = () => { cells.forEach(open); n = cells.length; };
+    document.getElementById('one').onclick = () => { if (n < cells.length) open(cells[n++]); };
+    setKeys(e => { if (e.key === ' ' || e.key === 'ArrowRight'){ e.preventDefault(); document.getElementById('one').click(); } });
+    return;
+  }
+  stepper({
+    title:R.title, back:'senses', key:'senses-'+round, side:round, count:R.items.length, rulesHtml:rules,
+    render:i => { const t = R.items[i];
+      if (round === 'sight') return `<div class="q">Фрагмент ${i+1}. Что за фильм?</div>${media(t.img,'Фрагмент '+(i+1))}
+        <div class="answer" data-ans><small>Правильный ответ</small>${esc(t.a)}${ansImg(t.aimg)}</div>`;
+      return `<div class="q">Песня ${i+1}. Что это за песня и из какого она фильма?</div>
+        <div class="row" style="margin-bottom:14px">
+          <button class="btn" onclick="playClip('${t.audio}',5)">▶ Фрагмент 5 сек</button>
+          <button class="btn ghost" onclick="playClip('${t.audio}')">▶ Целиком</button>
+          <button class="btn ghost" onclick="stopAudio()">■ Стоп</button>
+          <a class="btn ghost" href="${t.link}" target="_blank" rel="noopener" style="text-decoration:none">Яндекс Музыка ↗</a>
+        </div>
+        <div class="answer" data-ans><small>Правильный ответ</small>${esc(t.a)}</div>`; }
+  });
+}
+
+/* ---------- Музлото ---------- */
+function muz(){
+  let st = store.get('muz', {drawn:[]}); let spin = false; let reveal = false;
+  function draw(){
+    store.set('muz', st);
+    const last = st.drawn[st.drawn.length-1];
+    const song = last && MUZLOTO_SONGS[last];
+    app.innerHTML = header('Музлото','home') + `<div class="panel"><img class="fwdeco" src="img/deco/fw-peach.webp" alt="">
+      <div class="tabs"><span class="progress">Сыграно: ${st.drawn.length} из 90</span></div>
+      <div class="ball${spin ? ' spin' : ''}">${last || '?'}</div>
+      <div class="song-name">${!last ? 'Тяните бочонок!' : (reveal && song ? esc(song.t) : 'Песня № ' + last)}</div>
+      <div class="row" style="justify-content:center;margin-bottom:10px">
+        ${song ? `<span id="playbox" class="row hidden"><button class="btn" onclick="playClip('${muzAudio(last)}')">▶ Включить</button><button class="btn ghost" onclick="stopAudio()">■ Стоп</button></span>
+          <a class="btn blue" href="${song.link}" target="_blank" rel="noopener" style="text-decoration:none">♫ Яндекс Музыка</a>
+          ${reveal ? '' : '<button class="btn ghost" id="rev">Показать название</button>'}` : ''}
+      </div>
+      <div class="row" style="justify-content:center">
+        <button class="btn" id="pull" ${st.drawn.length >= 90 ? 'disabled' : ''}>🎲 Вытянуть бочонок</button>
+        <span class="row" style="gap:6px"><input type="text" id="num" inputmode="numeric" placeholder="№ с бочонка" style="width:140px;flex:0 0 140px;min-width:0"><button class="btn ghost" id="go">Открыть</button></span>
+      </div>
+      <div class="hist">${st.drawn.slice().reverse().map(n=>`<span title="${esc(MUZLOTO_SONGS[n] ? MUZLOTO_SONGS[n].t : '')}">${n}</span>`).join('')}</div>
+      <div class="row" style="margin-top:18px"><button class="btn ghost" id="reset">Начать заново</button>
+        <button class="btn ghost" id="list">Список всех песен</button></div>
+      <div id="all" class="hidden" style="margin-top:14px">${Object.entries(MUZLOTO_SONGS).map(([n,s])=>`<div style="padding:6px 0;border-bottom:1px dashed var(--peach)"><b style="color:var(--red);display:inline-block;width:34px">${n}</b><a href="${s.link}" target="_blank" rel="noopener" style="color:var(--ink)">${esc(s.t)}</a>${st.drawn.includes(+n) ? ' ✓' : ''}</div>`).join('')}</div>
+      <hr class="dash">
+      <h2>Правила игры</h2><ul class="rules">
+        <li>Вытянули бочонок — ведущий включает песню с этим номером.</li>
+        <li>Игроки угадывают песню и зачёркивают её на своей карточке 5×5.</li>
+        <li>Первая линия из 5 (по вертикали, горизонтали или диагонали) — кричим «Лото!» и получаем 8 жетонов.</li>
+        <li>Вторая линия — 4 жетона. Закрыл всю карточку — 2 жетона.</li></ul>
+      <p class="note">Тяните настоящие бочонки и вводите номер в поле — или жмите «Вытянуть бочонок», номера не повторяются. Название песни скрыто, пока его не откроете.</p>
+    </div>`;
+    if (song){
+      const probe = new Audio(); probe.preload = 'metadata';
+      probe.onloadedmetadata = () => document.getElementById('playbox')?.classList.remove('hidden');
+      probe.src = muzAudio(last);
+      document.getElementById('rev')?.addEventListener('click', () => { reveal = true; draw(); });
+    }
+    const open = n => { if (!(n >= 1 && n <= 90)) return alert('Номер от 1 до 90'); st.drawn = st.drawn.filter(x => x !== n); st.drawn.push(n); stopAudio(); reveal = false; spin = true; draw(); spin = false; };
+    document.getElementById('pull').onclick = () => {
+      const left = []; for (let n=1;n<=90;n++) if (!st.drawn.includes(n)) left.push(n);
+      if (left.length) open(left[Math.floor(Math.random()*left.length)]);
+    };
+    const num = document.getElementById('num');
+    document.getElementById('go').onclick = () => open(parseInt(num.value, 10));
+    num.onkeydown = e => { if (e.key === 'Enter') open(parseInt(num.value, 10)); };
+    document.getElementById('list').onclick = () => document.getElementById('all').classList.toggle('hidden');
+    document.getElementById('reset').onclick = () => { if (confirm('Начать Музлото заново?')){ st = {drawn:[]}; reveal = false; draw(); } };
+  }
+  setKeys(e => { if (e.key === ' '){ e.preventDefault(); document.getElementById('pull').click(); } });
+  draw();
+}
+
+/* ---------- Счёт жетонов ---------- */
+function score(){
+  let players = store.get('players', []);
+  function draw(){
+    store.set('players', players);
+    const sorted = players.map((p,k)=>({...p,k})).sort((a,b)=>b.s-a.s);
+    const medal = ['🥇','🥈','🥉'];
+    app.innerHTML = header('Счёт жетонов','home') + `<div class="panel">
+      <div class="row" style="margin-bottom:12px">
+        <input type="text" id="nm" placeholder="Имя игрока или команды">
+        <button class="btn" id="add">Добавить</button>
+      </div>
+      <div class="players">${sorted.length ? sorted.map((p,idx)=>`
+        <div class="p"><span style="width:28px">${p.s > 0 && idx < 3 ? medal[idx] : ''}</span>
+          <span class="nm">${esc(p.n)}</span>
+          <button onclick="chg(${p.k},-1)">−</button><span class="sc">${p.s}</span><button onclick="chg(${p.k},1)">+</button>
+          <button class="del" title="Удалить" onclick="delp(${p.k})">✕</button></div>`).join('')
+        : '<p class="note">Добавьте игроков — и считайте жетоны прямо здесь. Список сохраняется в этом браузере.</p>'}</div>
+      ${players.length ? '<div class="row" style="margin-top:16px"><button class="btn ghost" id="zero">Обнулить счёт</button></div>' : ''}
+    </div>`;
+    const nm = document.getElementById('nm');
+    const add = () => { const v = nm.value.trim(); if (v){ players.push({n:v,s:0}); draw(); document.getElementById('nm').focus(); } };
+    document.getElementById('add').onclick = add;
+    nm.onkeydown = e => { if (e.key === 'Enter') add(); };
+    const z = document.getElementById('zero');
+    if (z) z.onclick = () => { if (confirm('Обнулить жетоны у всех?')){ players.forEach(p=>p.s=0); draw(); } };
+  }
+  window.chg = (k,d) => { players[k].s += d; draw(); };
+  window.delp = k => { if (confirm('Удалить ' + players[k].n + '?')){ players.splice(k,1); draw(); } };
+  draw();
+}
+
+/* ---------- Конфетти ---------- */
+(function(){
+  const c = document.getElementById('snow'); if (!c) return;
+  const x = c.getContext('2d'); let W, H, f = [];
+  const cols = ['#ec6440','#b3261e','#4a78c2','#2e3a78','#f2b84b','#f6a98d'];
+  function size(){ W = c.width = innerWidth; H = c.height = innerHeight; }
+  size(); addEventListener('resize', size);
+  for (let i=0;i<38;i++) f.push({x:Math.random()*W, y:Math.random()*H, w:Math.random()*6+4, h:Math.random()*4+3, s:Math.random()*.5+.3, d:Math.random()*6, r:Math.random()*6, c:cols[i%cols.length]});
+  (function tick(){
+    x.clearRect(0,0,W,H);
+    for (const p of f){ p.y += p.s; p.d += .015; p.r += .02; p.x += Math.sin(p.d)*.4; if (p.y > H+10){ p.y = -10; p.x = Math.random()*W; }
+      x.save(); x.translate(p.x,p.y); x.rotate(p.r); x.globalAlpha = .55; x.fillStyle = p.c; x.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r))); x.restore(); }
+    requestAnimationFrame(tick);
+  })();
+})();
+
+route();
+</script>
+</body>
+</html>
