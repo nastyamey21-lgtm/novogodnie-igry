@@ -22,10 +22,10 @@
     color:var(--ink); line-height:1.45;
   }
   #snow{position:fixed;inset:0;pointer-events:none;z-index:0}
-  .garland{position:relative;z-index:1;height:58px;background:url(img/deco/garland.webp) repeat-x top center/auto 58px}
+  .garland{position:relative;z-index:1;height:58px;background:url(garland.webp) repeat-x top center/auto 58px}
   .wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:6px 16px 0}
   .city{position:relative;z-index:1;height:clamp(120px,22vw,230px);margin-top:40px;
-    background:url(img/deco/city.webp) repeat-x bottom center/auto 100%}
+    background:url(city.webp) repeat-x bottom center/auto 100%}
   .city::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:var(--navy)}
   header.top{display:flex;align-items:center;gap:12px;margin:6px 0 18px}
   header.top h1{font-size:clamp(28px,5vw,48px);margin:0;color:var(--red);font-weight:900;line-height:1.05;letter-spacing:-.5px}
@@ -128,35 +128,35 @@
 <script>
 /* =====================================================================
    ДАННЫЕ ИГР.
-   Картинки кладите в папку img/, песни — в папку audio/ рядом с index.html.
+   Картинки кладите в папку , песни — в папку  рядом с index.html.
    Если файла нет, на его месте будет подсказка с именем файла.
    ===================================================================== */
 
 const KINO = [
   // Блок 1: кадр → фильм
-  {b:1, type:'img', img:'img/kino01.jpg', q:'Что это за фильм?', a:'Зигзаг удачи'},
-  {b:1, type:'img', img:'img/kino02.jpg', q:'Что это за фильм?', a:'Кавказская пленница'},
-  {b:1, type:'img', img:'img/kino03.jpg', q:'Что это за фильм?', a:'Полосатый рейс'},
-  {b:1, type:'img', img:'img/kino04.jpg', q:'Что это за фильм?', a:'Самая обаятельная и привлекательная'},
-  {b:1, type:'img', img:'img/kino05.jpg', q:'Что это за фильм?', a:'Не может быть!'},
+  {b:1, type:'img', img:'kino01.jpg', q:'Что это за фильм?', a:'Зигзаг удачи'},
+  {b:1, type:'img', img:'kino02.jpg', q:'Что это за фильм?', a:'Кавказская пленница'},
+  {b:1, type:'img', img:'kino03.jpg', q:'Что это за фильм?', a:'Полосатый рейс'},
+  {b:1, type:'img', img:'kino04.jpg', q:'Что это за фильм?', a:'Самая обаятельная и привлекательная'},
+  {b:1, type:'img', img:'kino05.jpg', q:'Что это за фильм?', a:'Не может быть!'},
   // Блок 2: фраза → фильм
-  {b:2, type:'phrase', aimg:'img/kino06a.jpg', q:'Из какого это фильма?', phrase:'«Надо, Федя, надо!»', a:'Операция «Ы» и другие приключения Шурика'},
-  {b:2, type:'phrase', aimg:'img/kino07a.jpg', q:'Из какого это фильма?', phrase:'«Я тётушка Чарли, из Бразилии, где в лесах много-много диких обезьян»', a:'Здравствуйте, я ваша тётя!'},
-  {b:2, type:'phrase', aimg:'img/kino08a.jpg', q:'Из какого это фильма?', phrase:'— Девочки, а вы случайно не ошиблись?\n— Заходи, дядя! Ну, чего уставился?\n— Извините...', a:'Джентльмены удачи'},
-  {b:2, type:'phrase', aimg:'img/kino09a.jpg', q:'Из какого это фильма?', phrase:'«Ну и рожа у тебя, Шарапов!»', a:'Место встречи изменить нельзя'},
-  {b:2, type:'phrase', aimg:'img/kino10a.jpg', q:'Из какого это фильма?', phrase:'«Танцуют все!»', a:'Иван Васильевич меняет профессию'},
+  {b:2, type:'phrase', aimg:'kino06a.jpg', q:'Из какого это фильма?', phrase:'«Надо, Федя, надо!»', a:'Операция «Ы» и другие приключения Шурика'},
+  {b:2, type:'phrase', aimg:'kino07a.jpg', q:'Из какого это фильма?', phrase:'«Я тётушка Чарли, из Бразилии, где в лесах много-много диких обезьян»', a:'Здравствуйте, я ваша тётя!'},
+  {b:2, type:'phrase', aimg:'kino08a.jpg', q:'Из какого это фильма?', phrase:'— Девочки, а вы случайно не ошиблись?\n— Заходи, дядя! Ну, чего уставился?\n— Извините...', a:'Джентльмены удачи'},
+  {b:2, type:'phrase', aimg:'kino09a.jpg', q:'Из какого это фильма?', phrase:'«Ну и рожа у тебя, Шарапов!»', a:'Место встречи изменить нельзя'},
+  {b:2, type:'phrase', aimg:'kino10a.jpg', q:'Из какого это фильма?', phrase:'«Танцуют все!»', a:'Иван Васильевич меняет профессию'},
   // Блок 3: кадр + герой
-  {b:3, type:'img', img:'img/kino11.jpg', q:'Что это за фильм и герой?', a:'Бриллиантовая рука — Семён Семёнович Горбунков'},
-  {b:3, type:'img', img:'img/kino12.jpg', q:'Что это за фильм и герой?', a:'Морозко — Марфушенька'},
-  {b:3, type:'img', img:'img/kino13.jpg', q:'Что это за фильм и герой?', a:'Двенадцать месяцев — Падчерица'},
-  {b:3, type:'img', img:'img/kino14.jpg', q:'Что это за фильм и герой?', a:'Девчата — Тося'},
-  {b:3, type:'img', img:'img/kino15.jpg', q:'Что это за фильм и герой?', a:'Чародеи — Алёна'},
+  {b:3, type:'img', img:'kino11.jpg', q:'Что это за фильм и герой?', a:'Бриллиантовая рука — Семён Семёнович Горбунков'},
+  {b:3, type:'img', img:'kino12.jpg', q:'Что это за фильм и герой?', a:'Морозко — Марфушенька'},
+  {b:3, type:'img', img:'kino13.jpg', q:'Что это за фильм и герой?', a:'Двенадцать месяцев — Падчерица'},
+  {b:3, type:'img', img:'kino14.jpg', q:'Что это за фильм и герой?', a:'Девчата — Тося'},
+  {b:3, type:'img', img:'kino15.jpg', q:'Что это за фильм и герой?', a:'Чародеи — Алёна'},
   // Блок 4: кадр → песня
-  {b:4, type:'img', img:'img/kino16.jpg', q:'Какая песня звучит в этой сцене?', a:'«На Тихорецкую» — Алла Пугачёва'},
-  {b:4, type:'img', img:'img/kino17.jpg', q:'Какая песня звучит в этой сцене?', a:'«Пять минут» — Людмила Гурченко'},
-  {b:4, type:'img', img:'img/kino18.jpg', q:'Какая песня звучит в этой сцене?', a:'«Звенит январская вьюга» — Нина Бродская'},
-  {b:4, type:'img', img:'img/kino19.jpg', q:'Какая песня звучит в этой сцене?', a:'«Кабы не было зимы» — Валентина Толкунова'},
-  {b:4, type:'img', img:'img/kino20.jpg', q:'Какая песня звучит в этой сцене?', a:'«Три белых коня» — Лариса Долина'},
+  {b:4, type:'img', img:'kino16.jpg', q:'Какая песня звучит в этой сцене?', a:'«На Тихорецкую» — Алла Пугачёва'},
+  {b:4, type:'img', img:'kino17.jpg', q:'Какая песня звучит в этой сцене?', a:'«Пять минут» — Людмила Гурченко'},
+  {b:4, type:'img', img:'kino18.jpg', q:'Какая песня звучит в этой сцене?', a:'«Звенит январская вьюга» — Нина Бродская'},
+  {b:4, type:'img', img:'kino19.jpg', q:'Какая песня звучит в этой сцене?', a:'«Кабы не было зимы» — Валентина Толкунова'},
+  {b:4, type:'img', img:'kino20.jpg', q:'Какая песня звучит в этой сцене?', a:'«Три белых коня» — Лариса Долина'},
 ];
 const KINO_BLOCKS = {1:'Блок 1 · Угадай фильм по кадру',2:'Блок 2 · Угадай фильм по фразе',3:'Блок 3 · Угадай фильм и героя',4:'Блок 4 · Угадай песню по кадру'};
 
@@ -197,22 +197,22 @@ const SENSES = {
   sight:{ title:'Раунд 1 · Зрение', sub:'Угадай фильм по фрагменту кадра',
     rules:['На экране — маленький фрагмент кадра из советского фильма.','Кто первый поднял руку и дал правильный ответ — получает жетон.','За выкрик — штраф: минус жетон.','Если никто не угадал — ведущая даёт подсказку, но жетон не достаётся никому.'],
     items:[
-      {img:'img/frag1.jpg', aimg:'img/frag1a.jpg', a:'Двенадцать стульев'},
-      {img:'img/frag2.jpg', aimg:'img/frag2a.jpg', a:'Девчата'},
-      {img:'img/frag3.jpg', aimg:'img/frag3a.jpg', a:'Любовь и голуби'},
-      {img:'img/frag4.jpg', aimg:'img/frag4a.jpg', a:'Место встречи изменить нельзя'},
-      {img:'img/frag5.jpg', aimg:'img/frag5a.jpg', a:'Здравствуйте, я ваша тётя!'},
-      {img:'img/frag6.jpg', aimg:'img/frag6a.jpg', a:'Свадьба в Малиновке'},
+      {img:'frag1.jpg', aimg:'frag1a.jpg', a:'Двенадцать стульев'},
+      {img:'frag2.jpg', aimg:'frag2a.jpg', a:'Девчата'},
+      {img:'frag3.jpg', aimg:'frag3a.jpg', a:'Любовь и голуби'},
+      {img:'frag4.jpg', aimg:'frag4a.jpg', a:'Место встречи изменить нельзя'},
+      {img:'frag5.jpg', aimg:'frag5a.jpg', a:'Здравствуйте, я ваша тётя!'},
+      {img:'frag6.jpg', aimg:'frag6a.jpg', a:'Свадьба в Малиновке'},
     ]},
   hearing:{ title:'Раунд 2 · Слух', sub:'Угадай песню и фильм по фрагменту',
     rules:['Звучит фрагмент песни (3–5 секунд, с обрывом).','Нужно угадать песню и фильм: за песню — 1 жетон, за фильм — ещё 1.','За выкрик — штраф: минус жетон.','Если никто не угадал — фрагмент включают ещё раз, но жетон уже не даётся.'],
     items:[
-      {audio:'audio/song1.mp3', link:'https://music.yandex.ru/album/23757780/track/107980642', a:'«Разговор со счастьем», Валерий Золотухин — «Иван Васильевич меняет профессию»'},
-      {audio:'audio/song2.mp3', link:'https://music.yandex.ru/album/8363473/track/56445317', a:'«Песенка о хорошем настроении», Людмила Гурченко — «Карнавальная ночь»'},
-      {audio:'audio/song3.mp3', link:'https://music.yandex.ru/album/23691813/track/107789868', a:'«Проснись и пой», Лариса Мондрус — «Джентльмены удачи»'},
-      {audio:'audio/song4.mp3', link:'https://music.yandex.ru/album/8363473/track/56445337', a:'«Если у вас нету тёти», Сергей Никитин — «Ирония судьбы, или С лёгким паром!»'},
-      {audio:'audio/song5.mp3', link:'https://music.yandex.ru/album/10224499/track/63971634', a:'«Александра», Сергей и Татьяна Никитины — «Москва слезам не верит»'},
-      {audio:'audio/song6.mp3', link:'https://music.yandex.ru/album/3798644/track/31344364', a:'«Песенка о снежинке», Ольга Рождественская — «Чародеи»'},
+      {audio:'song1.mp3', link:'https://music.yandex.ru/album/23757780/track/107980642', a:'«Разговор со счастьем», Валерий Золотухин — «Иван Васильевич меняет профессию»'},
+      {audio:'song2.mp3', link:'https://music.yandex.ru/album/8363473/track/56445317', a:'«Песенка о хорошем настроении», Людмила Гурченко — «Карнавальная ночь»'},
+      {audio:'song3.mp3', link:'https://music.yandex.ru/album/23691813/track/107789868', a:'«Проснись и пой», Лариса Мондрус — «Джентльмены удачи»'},
+      {audio:'song4.mp3', link:'https://music.yandex.ru/album/8363473/track/56445337', a:'«Если у вас нету тёти», Сергей Никитин — «Ирония судьбы, или С лёгким паром!»'},
+      {audio:'song5.mp3', link:'https://music.yandex.ru/album/10224499/track/63971634', a:'«Александра», Сергей и Татьяна Никитины — «Москва слезам не верит»'},
+      {audio:'song6.mp3', link:'https://music.yandex.ru/album/3798644/track/31344364', a:'«Песенка о снежинке», Ольга Рождественская — «Чародеи»'},
     ]},
   smell:{ title:'Раунд 3 · Обоняние', sub:'Угадай запах в мешочке', bag:'Мешочек',
     rules:['По кругу пускаются 6 мешочков с запахами.','Каждый нюхает и записывает свой ответ в листок (строка с номером мешочка), потом передаёт дальше.','Не подсказывать вслух, не открывать мешочки, не нюхать дважды.','Когда все мешочки прошли круг — ведущая открывает ответы. За каждый угаданный запах — 1 жетон (максимум 6).'],
@@ -223,7 +223,7 @@ const SENSES = {
 };
 
 /* Музлото: сюда можно вписать 90 песен по номерам бочонков.
-   Формат строки: {t:'Название — исполнитель', link:'https://music.yandex.ru/...', audio:'audio/muz01.mp3'}
+   Формат строки: {t:'Название — исполнитель', link:'https://music.yandex.ru/...', audio:'muz01.mp3'}
    link и audio — по желанию. Пустой список тоже работает: сайт просто покажет номер. */
 const MUZLOTO_SONGS = {
   1: {t:"Миллион алых роз — Алла Пугачёва", link:"https://music.yandex.ru/track/30235718"},
@@ -317,9 +317,9 @@ const MUZLOTO_SONGS = {
   89: {t:"Лучший город Земли — Муслим Магомаев", link:"https://music.yandex.ru/track/18002770"},
   90: {t:"Есть только миг — Олег Анофриев", link:"https://music.yandex.ru/track/107980906"}
 };
-/* Если положить mp3 в папку audio/muz/ с именем по номеру (01.mp3 … 90.mp3),
+/* Если положить mp3 в папку  с именем по номеру (01.mp3 … 90.mp3),
    на сайте появится кнопка «Включить» — песня заиграет прямо со страницы. */
-const muzAudio = n => `audio/muz/${String(n).padStart(2,'0')}.mp3`;
+const muzAudio = n => `${String(n).padStart(2,'0')}.mp3`;
 
 /* ===================================================================== */
 
@@ -361,7 +361,7 @@ function home(){
   app.innerHTML = `<section class="hero">
     <div><h1>Новогодний марафон</h1>
       <p>Кино, музыка, факты и четыре чувства — игры для всей семьи. За каждый правильный ответ — жетон, в конце считаем, кто победил!</p></div>
-    <div class="art"><img class="fw" src="img/deco/fw-red.webp" alt=""><img class="ppl" src="img/deco/cheer.webp" alt=""></div>
+    <div class="art"><img class="fw" src="fw-red.webp" alt=""><img class="ppl" src="cheer.webp" alt=""></div>
   </section>
   <div class="grid">
     ${tile('kino','Кинокадр','20 заданий: кадры, фразы, герои, песни','kino')}
@@ -372,7 +372,7 @@ function home(){
   </div>`;
 }
 function tile(view,title,sub,img,arg){
-  return `<button class="tile" onclick="go('${view}'${arg?`,'${arg}'`:''})"><h3>${title}</h3><p>${sub}</p><img src="img/deco/${img}.webp" alt=""></button>`;
+  return `<button class="tile" onclick="go('${view}'${arg?`,'${arg}'`:''})"><h3>${title}</h3><p>${sub}</p><img src="${img}.webp" alt=""></button>`;
 }
 
 /* ---------- Общий «слайдер» вопросов ---------- */
@@ -385,11 +385,11 @@ function stepper({title, back, rulesHtml, count, render, key, side}){
     store.set(key, i);
     if (i < 0){
       app.innerHTML = header(title, back) + `<div class="panel"><div class="rulesbox"><div style="flex:1">${rulesHtml}
-        <div class="row" style="margin-top:16px"><button class="btn" id="start">Начать игру ▶</button></div></div><img class="side" src="img/deco/${side||'cheer'}.webp" alt=""></div></div>`;
+        <div class="row" style="margin-top:16px"><button class="btn" id="start">Начать игру ▶</button></div></div><img class="side" src="${side||'cheer'}.webp" alt=""></div></div>`;
       document.getElementById('start').onclick = () => { i = 0; shown = false; draw(); };
       return;
     }
-    app.innerHTML = header(title, back) + `<div class="panel"><img class="fwdeco" src="img/deco/fw-peach.webp" alt="">${render(i)}
+    app.innerHTML = header(title, back) + `<div class="panel"><img class="fwdeco" src="fw-peach.webp" alt="">${render(i)}
       <div class="row">
         <button class="btn ghost" id="prev">← Назад</button>
         <button class="btn blue" id="show">Показать ответ</button>
@@ -453,7 +453,7 @@ function stopAudio(){ if (audioEl){ audioEl.pause(); } clearTimeout(audioTimer);
 function playClip(src, sec){
   stopAudio();
   audioEl = new Audio(src);
-  audioEl.onerror = () => alert('Файл ' + src + ' не найден. Положите песню в папку audio/ или откройте её в Яндекс Музыке.');
+  audioEl.onerror = () => alert('Файл ' + src + ' не найден. Положите песню в папку  или откройте её в Яндекс Музыке.');
   audioEl.play().catch(()=>{});
   if (sec) audioTimer = setTimeout(stopAudio, sec*1000);
 }
@@ -473,7 +473,7 @@ function senses(round){
   const R = SENSES[round];
   const rules = `<h2>${R.title}</h2><p class="lead" style="margin-bottom:8px">${R.sub}</p><ul class="rules">${R.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`;
   if (round === 'smell' || round === 'taste'){
-    app.innerHTML = header(R.title, 'senses') + `<div class="panel"><div class="rulesbox"><div style="flex:1">${rules}</div><img class="side" src="img/deco/${round}.webp" alt=""></div>
+    app.innerHTML = header(R.title, 'senses') + `<div class="panel"><div class="rulesbox"><div style="flex:1">${rules}</div><img class="side" src="${round}.webp" alt=""></div>
       <div class="cards6">${R.answers.map((a,k)=>`<div class="c6"><div class="n">${k+1}</div><div>${R.bag} ${k+1}</div><div class="a" data-a="${esc(a)}">Хм…</div></div>`).join('')}</div>
       <div class="row"><button class="btn" id="reveal">Показать ответы</button>
       <button class="btn ghost" id="one">Открывать по одному</button></div></div>`;
@@ -507,7 +507,7 @@ function muz(){
     store.set('muz', st);
     const last = st.drawn[st.drawn.length-1];
     const song = last && MUZLOTO_SONGS[last];
-    app.innerHTML = header('Музлото','home') + `<div class="panel"><img class="fwdeco" src="img/deco/fw-peach.webp" alt="">
+    app.innerHTML = header('Музлото','home') + `<div class="panel"><img class="fwdeco" src="fw-peach.webp" alt="">
       <div class="tabs"><span class="progress">Сыграно: ${st.drawn.length} из 90</span></div>
       <div class="ball${spin ? ' spin' : ''}">${last || '?'}</div>
       <div class="song-name">${!last ? 'Тяните бочонок!' : (reveal && song ? esc(song.t) : 'Песня № ' + last)}</div>
